@@ -1,0 +1,30 @@
+node_modules/
+dist/
+.env
+.env.local
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data files (don't track large files)
+data/dex-bundle.json
+data/SKILL_CONF.json
+data/PET_BLOOD_CONF.json
+
+# Frontend public data (users need to provide their own)
+packages/frontend/public/data/dex-bundle.json
+
+# Prisma
+packages/backend/prisma/migrations/
+
+# Build output
+*.tsbuildinfo

@@ -1,0 +1,55 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int       @id @default(autoincrement())
+  username     String    @unique @db.VarChar(32)
+  email        String?   @db.VarChar(128)
+  passwordHash String    @map("password_hash") @db.VarChar(256)
+  avatarUrl    String?   @map("avatar_url") @db.VarChar(512)
+  teams        Team[]
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  @@map("users")
+}
+
+model Team {
+  id          Int          @id @default(autoincrement())
+  userId      Int          @map("user_id")
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name        String       @db.VarChar(64)
+  description String?      @db.VarChar(512)
+  isPublic    Boolean      @default(false) @map("is_public")
+  shareCode   String?      @unique @map("share_code") @db.VarChar(8)
+  members     TeamMember[]
+  createdAt   DateTime     @default(now()) @map("created_at")
+  updatedAt   DateTime     @updatedAt @map("updated_at")
+
+  @@index([userId])
+  @@map("teams")
+}
+
+model TeamMember {
+  id        Int     @id @default(autoincrement())
+  teamId    Int     @map("team_id")
+  team      Team    @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  position  Int     @db.SmallInt
+  petKey    String  @map("pet_key") @db.VarChar(64)
+  level     Int     @default(60) @db.SmallInt
+  nature    String? @db.VarChar(16)
+  ivs       Json?
+  skillKeys Json    @map("skill_keys")
+  bloodline String? @db.VarChar(32)
+  item      String? @db.VarChar(32)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([teamId])
+  @@map("team_members")
+}
